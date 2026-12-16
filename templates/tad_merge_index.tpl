@@ -3,8 +3,12 @@
     <{include file="$xoops_rootpath/modules/tad_merge/templates/op_`$now_op`.tpl"}>
 <{/if}>
 
-<script language="JavaScript" type="text/javascript">
-    $(document).ready(function(){
-        $('[data-toggle="tooltip"]').tooltip();
+<script type="text/javascript">
+    $(function(){
+        if (window.bootstrap && bootstrap.Tooltip) {
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(el){
+                bootstrap.Tooltip.getOrCreateInstance(el);
+            });
+        }
     });
 </script>

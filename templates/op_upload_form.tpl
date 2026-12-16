@@ -16,15 +16,15 @@
 </script>
 
 <form action="index.php" method="post" enctype='multipart/form-data'>
-    <div class="form-group row mb-3">
-        <label for="xlsx" class="col-sm-3 col-form-label text-right text-end"><{$smarty.const._MD_TADMERGE_MERGER_UPLOAD_XLSX}></label>
+    <div class="row mb-3">
+        <label for="xlsx" class="col-sm-3 col-form-label text-sm-end"><{$smarty.const._MD_TADMERGE_MERGER_UPLOAD_XLSX}></label>
         <div class="col-sm-3">
             <input type="file" name="xlsx" id="xlsx" accept=".xlsx" class="form-control">
         </div>
         <{if $data_file_arr|default:false}>
-                <label for="data_sn" class="col-sm-2 col-form-label text-right text-end"><{$smarty.const._MD_TADMERGE_MERGER_SELECT_EXISTING_DATA_FILE}></label>
+                <label for="data_sn" class="col-sm-2 col-form-label text-sm-end"><{$smarty.const._MD_TADMERGE_MERGER_SELECT_EXISTING_DATA_FILE}></label>
                 <div class="col-sm-4">
-                    <select name="data_sn" id="data_sn" class="form-control form-select">
+                    <select name="data_sn" id="data_sn" class="form-select">
                         <option value=""></option>
                         <{foreach from=$data_file_arr key=data_files_sn item=filename}>
                             <option value="<{$data_files_sn|escape}>"><{$filename|escape}></option>
@@ -33,15 +33,15 @@
                 </div>
         <{/if}>
     </div>
-    <div class="form-group row mb-3">
-        <label for="odt" class="col-sm-3 col-form-label text-right text-end"><{$smarty.const._MD_TADMERGE_MERGER_UPLOAD_ODT}></label>
+    <div class="row mb-3">
+        <label for="odt" class="col-sm-3 col-form-label text-sm-end"><{$smarty.const._MD_TADMERGE_MERGER_UPLOAD_ODT}></label>
         <div class="col-sm-3">
             <input type="file" name="odt" id="odt" accept=".odt" class="form-control">
         </div>
         <{if $temp_file_arr|default:false}>
-                <label for="temp_sn" class="col-sm-2 col-form-label text-right text-end"><{$smarty.const._MD_TADMERGE_MERGER_SELECT_EXISTING_TPL_FILE}></label>
+                <label for="temp_sn" class="col-sm-2 col-form-label text-sm-end"><{$smarty.const._MD_TADMERGE_MERGER_SELECT_EXISTING_TPL_FILE}></label>
                 <div class="col-sm-4">
-                    <select name="temp_sn" id="temp_sn" class="form-control form-select">
+                    <select name="temp_sn" id="temp_sn" class="form-select">
                         <option value=""></option>
                         <{foreach from=$temp_file_arr key=temp_files_sn item=filename}>
                             <option value="<{$temp_files_sn|escape}>"><{$filename|escape}></option>
@@ -50,7 +50,7 @@
                 </div>
         <{/if}>
     </div>
-    <div class="form-group row mb-3">
+    <div class="row mb-3">
         <div class="offset-sm-3 col-sm-9">
             <{$token_form|default:''}>
             <button type="submit" class="btn btn-primary" name="op" value="upload"><{$smarty.const._MD_TADMERGE_MERGE}></button>
@@ -74,12 +74,12 @@
                     <tr>
                         <{if $smarty.foreach.foo.iteration==1}>
                             <td rowspan="<{$file.rowspan|escape}>">
-                                <button type="button" onclick="del_file(<{$data_files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>"><i class="fa fa-times" aria-hidden="true"></i></button>
+                                <button type="button" onclick="del_file(<{$data_files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-bs-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>"><i class="fa fa-times" aria-hidden="true"></i></button>
                                 <{$file.show_file_name|escape}> (<{$file.upload_date|escape}>)
                             </td>
                         <{/if}>
                         <td>
-                            <button type="button" onclick="del_file(<{$temp_file.files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_TEMP}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_TEMP}>"><i class="fa fa-times" aria-hidden="true"></i></button> <{$temp_file.merge_to|escape}>
+                            <button type="button" onclick="del_file(<{$temp_file.files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-bs-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_TEMP}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_TEMP}>"><i class="fa fa-times" aria-hidden="true"></i></button> <{$temp_file.merge_to|escape}>
                         </td>
                         <td>
                             <a href="index.php?op=merge&amp;data_sn=<{$data_files_sn|escape}>&amp;temp_sn=<{$temp_file.files_sn|escape}>" class="btn btn-sm btn-success"><i class="fa fa-play" aria-hidden="true"></i> <{if $temp_file.count > 0}><{$smarty.const._MD_TADMERGE_MERGER_REMERGE}><{else}><{$smarty.const._MD_TADMERGE_MERGER_RUN}><{/if}></a>
@@ -96,7 +96,7 @@
             <{else}>
                 <tr>
                     <td>
-                        <button type="button" onclick="del_file(<{$data_files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>"><i class="fa fa-times" aria-hidden="true"></i></button>
+                        <button type="button" onclick="del_file(<{$data_files_sn|escape}>)" class="btn btn-link p-0 text-danger" data-bs-toggle="tooltip" title="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>" aria-label="<{$smarty.const._MD_TADMERGE_MERGER_DEL_DATA}>"><i class="fa fa-times" aria-hidden="true"></i></button>
                         <{$file.show_file_name|escape}> (<{$file.upload_date|escape}>)
                     </td>
                     <td></td>

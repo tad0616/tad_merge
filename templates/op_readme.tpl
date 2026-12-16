@@ -13,4 +13,4 @@
         <li>同一個樣板檔，也可以套用到不同的資料檔上（例如：同一個成績單套印檔可以用在不同學年的學生資料上）</li>
     </ol>
 </div>
-<img src="images/readme.png" alt="<{$smarty.const._MD_TADMERGE_README_IMG_ALT}>" class="img-fluid img-responsive">
+<img src="images/readme.png" alt="<{$smarty.const._MD_TADMERGE_README_IMG_ALT}>" class="img-fluid">
