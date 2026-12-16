@@ -20,7 +20,6 @@ use XoopsModules\Tadtools\Utility;
  **/
 
 /*-----------引入檔案區--------------*/
-$GLOBALS['xoopsOption']['template_main'] = 'tad_merge_adm_main.tpl';
 require_once __DIR__ . '/header.php';
 $_SESSION['tad_merge_adm'] = true;
 
