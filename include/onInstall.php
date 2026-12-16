@@ -1,7 +1,11 @@
 <?php
+use XoopsModules\Tad_merge\Update;
 use XoopsModules\Tadtools\Utility;
 if (!class_exists('XoopsModules\Tadtools\Utility')) {
     require XOOPS_ROOT_PATH . '/modules/tadtools/preloads/autoloader.php';
+}
+if (!class_exists('XoopsModules\Tad_merge\Update')) {
+    require dirname(__DIR__) . '/preloads/autoloader.php';
 }
 
 /**
@@ -30,6 +34,9 @@ function xoops_module_install_tad_merge(&$module)
     Utility::mk_dir(XOOPS_ROOT_PATH . "/uploads/tad_merge/file");
     Utility::mk_dir(XOOPS_ROOT_PATH . "/uploads/tad_merge/image");
     Utility::mk_dir(XOOPS_ROOT_PATH . "/uploads/tad_merge/image/.thumbs");
+
+    // 禁止直接存取上傳目錄
+    Update::protect_upload_dir();
 
     return true;
 }

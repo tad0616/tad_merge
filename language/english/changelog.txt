@@ -1,3 +1,17 @@
+Tad merge 2.1 (released on 2026-12-16)
+==================================================================
+1.Security fixes (file access permissions, path traversal, CSRF, XSS, etc.)
+2.Fixed merging and zip download not working under PHP 8
+3.Fixed merged files being corrupted when data contains special characters
+4.Minimum requirements raised to PHP 8.3 and XOOPS 2.5.11
+5.Templates rewritten for Bootstrap 5; fixed tooltips not showing
+6.Instructions page now uses language files and supports English
+7.Uploaded files and merge results can no longer be accessed directly by URL
+8.Higher-contrast button and text colors meeting accessibility AAA
+9.Adjusted file table columns and indexes for larger capacity and faster queries
+10.Redesigned front-end and admin permission page layout; upload steps and merge list are clearer
+11.Permission item renamed to "Use merge function"
+
 Tad merge 2.0 (released on 2024-12-12)
 ====================================
 1.Support XOOPS 2.5.11

@@ -1,4 +1,4 @@
-<div class="container-fluid" style="margin-bottom: 30px;">
+<div class="mod-tad_merge tm-admin">
     <{if $now_op|default:false}>
         <{include file="$xoops_rootpath/modules/tad_merge/templates/op_`$now_op`.tpl"}>
     <{/if}>

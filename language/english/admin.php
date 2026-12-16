@@ -21,4 +21,4 @@ xoops_loadLanguage('admin_common', 'tadtools');
 
 define('_MA_TADMERGE_TAD_MERGE_PERM_TITLE', 'Module Detail Permission Setting');
 define('_MA_TADMERGE_TAD_MERGE_PERM_DESC', 'Please check the permissions that you want to open to groups:');
-define('_MA_TADMERGE_TAD_MERGE_PERM_FUNC', 'Edit function');
+define('_MA_TADMERGE_TAD_MERGE_PERM_FUNC', 'Use merge function');

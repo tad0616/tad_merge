@@ -21,5 +21,5 @@ xoops_loadLanguage('admin_common', 'tadtools');
 
 define('_MA_TADMERGE_TAD_MERGE_PERM_TITLE', '模組細部權限設定');
 define('_MA_TADMERGE_TAD_MERGE_PERM_DESC', '請勾選欲開放給群組使用的權限：');
-define('_MA_TADMERGE_TAD_MERGE_PERM_FUNC', '編輯功能');
+define('_MA_TADMERGE_TAD_MERGE_PERM_FUNC', '使用合併功能');
 

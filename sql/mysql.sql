@@ -12,7 +12,7 @@ CREATE TABLE `tad_merge_data_center` (
 ) ENGINE=MyISAM;
 
 CREATE TABLE `tad_merge_files_center` (
-  `files_sn` smallint(5) unsigned NOT NULL AUTO_INCREMENT COMMENT '檔案流水號',
+  `files_sn` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT '檔案流水號',
   `col_name` varchar(255) NOT NULL default '' COMMENT '欄位名稱',
   `col_sn` varchar(255) NOT NULL default '' COMMENT '欄位編號',
   `sort` smallint(5) unsigned NOT NULL default 0 COMMENT '排序',
@@ -28,5 +28,6 @@ CREATE TABLE `tad_merge_files_center` (
   `upload_date` datetime NOT NULL COMMENT '上傳時間',
   `uid` mediumint(8) unsigned NOT NULL default 0 COMMENT '上傳者',
   `tag` varchar(255) NOT NULL default '' COMMENT '註記',
-  PRIMARY KEY (`files_sn`)
+  PRIMARY KEY (`files_sn`),
+  KEY `col_name_sn` (`col_name`(50), `col_sn`(50))
 ) ENGINE=MyISAM;

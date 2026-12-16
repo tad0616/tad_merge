@@ -1,7 +1,9 @@
 <{$toolbar|default:''}>
+<div class="mod-tad_merge">
 <{if $now_op|default:false}>
     <{include file="$xoops_rootpath/modules/tad_merge/templates/op_`$now_op`.tpl"}>
 <{/if}>
+</div>
 
 <script type="text/javascript">
     $(function(){

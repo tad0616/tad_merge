@@ -165,6 +165,7 @@ function upload_form()
         $temp_file_arr[$files_sn] = $file['show_file_name'] . " ({$file['upload_date']})";
     }
     $xoopsTpl->assign('my_data_files', $my_data_files);
+    $xoopsTpl->assign('data_file_count_text', sprintf(_MD_TADMERGE_LIST_COUNT, count($my_data_files)));
     $xoopsTpl->assign('data_file_arr', $data_file_arr);
     $xoopsTpl->assign('temp_file_arr', $temp_file_arr);
     $xoopsTpl->assign('token_form', $GLOBALS['xoopsSecurity']->getTokenHTML());
@@ -371,12 +372,19 @@ function del_file($files_sn)
 
 function list_file($data_sn, $temp_sn)
 {
+    // AJAX 片段輸出，關閉除錯訊息以免混入清單
+    if (isset($GLOBALS['xoopsLogger']) && is_object($GLOBALS['xoopsLogger'])) {
+        $GLOBALS['xoopsLogger']->activated = false;
+    }
     $data_sn = (int) $data_sn;
     $temp_sn = (int) $temp_sn;
     $html = '';
     foreach (get_merged_files(get_down_dir($data_sn, $temp_sn)) as $file) {
         $url = "index.php?op=download&data_sn={$data_sn}&temp_sn={$temp_sn}&file=" . rawurlencode($file);
-        $html .= '<a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($file, ENT_QUOTES, 'UTF-8') . '</a><br>';
+        $html .= '<li><a href="' . htmlspecialchars($url, ENT_QUOTES, 'UTF-8') . '"><i class="fa fa-file-arrow-down" aria-hidden="true"></i> ' . htmlspecialchars($file, ENT_QUOTES, 'UTF-8') . '</a></li>';
+    }
+    if ('' !== $html) {
+        $html = '<ul class="tm-file-list">' . $html . '</ul>';
     }
     header('Content-Type: text/html; charset=UTF-8');
     echo $html;
@@ -449,5 +457,5 @@ switch ($op) {
 /*-----------秀出結果區--------------*/
 $xoopsTpl->assign('toolbar', Utility::toolbar_bootstrap($interface_menu, false, $interface_icon));
 $xoopsTpl->assign('now_op', $op);
-$xoTheme->addStylesheet('modules/tad_merge/css/module.css');
+$xoTheme->addStylesheet('modules/tad_merge/css/module.css?v=' . filemtime(__DIR__ . '/css/module.css'));
 require_once XOOPS_ROOT_PATH . '/footer.php';

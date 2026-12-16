@@ -1,0 +1,489 @@
+/* 合併套印前台樣式（modern-clean ＋ 深藍綠 Teal 配色）
+   只作用於模組容器內，不影響佈景；文字色彩皆達 WCAG AAA 7:1 */
+.mod-tad_merge {
+    --mod-primary: #0f5257;
+    --mod-primary-hover: #0a3b3f;
+    --mod-panel-bg: #f4f8f9;
+    --mod-line: #dbe4e6;
+    --mod-muted: #475559;
+    --mod-success: #0f5132;
+    --mod-success-hover: #0a3622;
+    --mod-danger: #8b0000;
+    --mod-danger-hover: #5c0000;
+    --mod-warning: #ffc107;
+    --mod-warning-hover: #e0a800;
+    --mod-radius: 0.5rem;
+}
+
+/* 頁首：標題＋一句用途說明 */
+.mod-tad_merge .tm-page-head {
+    margin: 1rem 0 1.25rem;
+}
+
+.mod-tad_merge .tm-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+}
+
+.mod-tad_merge .tm-lead {
+    color: var(--mod-muted);
+    margin: 0;
+}
+
+/* 無外框淺色面板 */
+.mod-tad_merge .tm-panel {
+    background: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* 上傳步驟區塊 */
+.mod-tad_merge .tm-step {
+    background: #fff;
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem 1.25rem;
+    height: 100%;
+}
+
+.mod-tad_merge .tm-step-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--mod-primary);
+    margin: 0 0 0.75rem;
+}
+
+.mod-tad_merge .tm-step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--mod-primary);
+    color: #fff;
+    font-size: 0.95rem;
+}
+
+.mod-tad_merge .tm-step .form-label {
+    color: #212529;
+    font-weight: 600;
+}
+
+.mod-tad_merge .form-control:focus,
+.mod-tad_merge .form-select:focus {
+    border-color: var(--mod-primary);
+    box-shadow: 0 0 0 0.2rem rgba(15, 82, 87, 0.25);
+}
+
+.mod-tad_merge .tm-actions {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* 列表標題列 */
+.mod-tad_merge .tm-list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.mod-tad_merge .tm-list-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.mod-tad_merge .tm-count {
+    background: var(--mod-panel-bg);
+    color: var(--mod-primary);
+    border-radius: 50rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.4em 0.9em;
+}
+
+/* 清爽表格：只留橫線，不加直向格線 */
+.mod-tad_merge .tm-table {
+    --bs-table-border-color: var(--mod-line);
+    margin-bottom: 2rem;
+}
+
+.mod-tad_merge .tm-table > thead > tr > th {
+    background: var(--mod-panel-bg);
+    color: #212529;
+    font-weight: 700;
+    border-bottom: 2px solid var(--mod-primary);
+    white-space: nowrap;
+}
+
+.mod-tad_merge .tm-table > tbody > tr > td {
+    padding: 0.75rem;
+    vertical-align: top;
+}
+
+.mod-tad_merge .tm-table .tm-data-cell {
+    font-weight: 600;
+}
+
+.mod-tad_merge .tm-file {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.25rem;
+}
+
+.mod-tad_merge .tm-file > span {
+    padding-top: 0.6rem;
+}
+
+.mod-tad_merge .tm-file-icon {
+    color: var(--mod-primary);
+}
+
+.mod-tad_merge .tm-date {
+    display: block;
+    color: var(--mod-muted);
+    font-weight: 400;
+}
+
+.mod-tad_merge .tm-muted {
+    color: var(--mod-muted);
+}
+
+.mod-tad_merge .tm-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* 已合併檔案清單 */
+.mod-tad_merge .tm-merged {
+    margin-top: 0.75rem;
+}
+
+.mod-tad_merge .tm-file-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.mod-tad_merge .tm-file-list li + li {
+    border-top: 1px solid var(--mod-line);
+}
+
+.mod-tad_merge .tm-file-list a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: var(--mod-primary);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.mod-tad_merge .tm-file-list a:hover,
+.mod-tad_merge .tm-file-list a:focus {
+    color: var(--mod-primary-hover);
+    text-decoration: underline;
+}
+
+/* 使用說明頁 */
+.mod-tad_merge .tm-readme {
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.mod-tad_merge .tm-readme-list {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.mod-tad_merge .tm-readme-list > li + li {
+    margin-top: 0.75rem;
+}
+
+.mod-tad_merge .tm-readme-list ul {
+    list-style: none;
+    padding-left: 0.25rem;
+    margin-top: 0.25rem;
+}
+
+.mod-tad_merge .tm-readme .text-info,
+.mod-tad_merge .tm-readme .text-danger {
+    background: #fff;
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.4rem;
+    font-weight: 600;
+}
+
+.mod-tad_merge .tm-figure {
+    margin: 0;
+    background: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 0.75rem;
+}
+
+.mod-tad_merge .tm-figure img {
+    border-radius: 0.25rem;
+}
+
+/* 按鈕：觸控目標至少 44px，文字置中 */
+.mod-tad_merge .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 44px;
+    min-width: 44px;
+    line-height: 1.25;
+}
+
+.mod-tad_merge .btn-primary,
+.mod-tad_merge .btn-info {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--mod-primary);
+    --bs-btn-border-color: var(--mod-primary);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--mod-primary-hover);
+    --bs-btn-hover-border-color: var(--mod-primary-hover);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--mod-primary-hover);
+    --bs-btn-active-border-color: var(--mod-primary-hover);
+    color: #fff !important;
+}
+
+.mod-tad_merge .btn-success {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: var(--mod-success);
+    --bs-btn-border-color: var(--mod-success);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--mod-success-hover);
+    --bs-btn-hover-border-color: var(--mod-success-hover);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--mod-success-hover);
+    --bs-btn-active-border-color: var(--mod-success-hover);
+    color: #fff !important;
+}
+
+.mod-tad_merge .btn-warning {
+    --bs-btn-color: #000;
+    --bs-btn-bg: var(--mod-warning);
+    --bs-btn-border-color: var(--mod-warning);
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: var(--mod-warning-hover);
+    --bs-btn-hover-border-color: var(--mod-warning-hover);
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: var(--mod-warning-hover);
+    --bs-btn-active-border-color: var(--mod-warning-hover);
+    color: #000 !important;
+}
+
+/* 淺底外框按鈕：明確設定深色字，避免被佈景連結色蓋掉 */
+.mod-tad_merge .btn-outline-dark {
+    --bs-btn-color: #212529;
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #6c757d;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #212529;
+    --bs-btn-hover-border-color: #212529;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #212529;
+    --bs-btn-active-border-color: #212529;
+    color: #212529 !important;
+}
+
+.mod-tad_merge .btn-outline-dark:hover,
+.mod-tad_merge .btn-outline-dark:focus,
+.mod-tad_merge .btn-outline-dark[aria-expanded="true"] {
+    background: #212529;
+    color: #fff !important;
+}
+
+/* 刪除圖示按鈕 */
+.mod-tad_merge .btn-link.tm-del {
+    padding: 0;
+    text-decoration: none;
+}
+
+/* 刪除圖示與說明頁強調文字（白底與淺色面板上皆 ≥ 7:1） */
+.mod-tad_merge .text-danger {
+    color: var(--mod-danger) !important;
+}
+
+.mod-tad_merge .btn-link.text-danger:hover,
+.mod-tad_merge .btn-link.text-danger:focus {
+    color: var(--mod-danger-hover) !important;
+}
+
+.mod-tad_merge .text-info {
+    color: var(--mod-primary) !important;
+}
+
+/* 鍵盤焦點清楚可見 */
+.mod-tad_merge .btn:focus-visible,
+.mod-tad_merge .tm-file-list a:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+}
+
+/* 小螢幕：表格操作按鈕改為整列 */
+@media (max-width: 575.98px) {
+    .mod-tad_merge .tm-panel {
+        padding: 1rem;
+    }
+
+    .mod-tad_merge .tm-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ===== 後台：群組權限設定（清爽低框線，覆寫核心 .outer/.head/.even 表格樣式） ===== */
+.mod-tad_merge.tm-admin {
+    padding: 0.5rem 0 2rem;
+}
+
+.mod-tad_merge.tm-admin .tm-page-head {
+    margin-top: 0.5rem;
+}
+
+.mod-tad_merge .tm-perm {
+    background: var(--mod-panel-bg);
+    border-radius: var(--mod-radius);
+    padding: 1rem 1.25rem;
+    max-width: 48rem;
+}
+
+.mod-tad_merge .tm-perm table,
+.mod-tad_merge .tm-perm td {
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.mod-tad_merge .tm-perm > form > table.outer {
+    width: 100% !important;
+    border-collapse: collapse;
+}
+
+.mod-tad_merge .tm-perm > form > table.outer > tbody > tr > td {
+    padding: 0.5rem 0.75rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--mod-line) !important;
+}
+
+.mod-tad_merge .tm-perm > form > table.outer > tbody > tr:last-child > td {
+    border-bottom: 0 !important;
+    padding-top: 1rem;
+}
+
+.mod-tad_merge .tm-perm td.head {
+    width: 35%;
+    font-weight: 700;
+    color: #212529;
+}
+
+/* 群組內的巢狀表格：拉平成一列 */
+.mod-tad_merge .tm-perm td.even table.outer {
+    border-collapse: collapse;
+}
+
+.mod-tad_merge .tm-perm td.even table td {
+    padding: 0 1.5rem 0 0;
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+
+.mod-tad_merge .tm-perm input[type="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 0.375rem 0 0;
+    vertical-align: middle;
+    accent-color: var(--mod-primary);
+    cursor: pointer;
+}
+
+.mod-tad_merge .tm-perm label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    vertical-align: middle;
+    color: #212529;
+    cursor: pointer;
+}
+
+.mod-tad_merge .tm-perm td.even > table td.even {
+    color: var(--mod-muted);
+}
+
+.mod-tad_merge .tm-perm label[for*="checkallbtn"] {
+    color: var(--mod-muted);
+    margin-right: 0.375rem;
+}
+
+.mod-tad_merge .tm-perm input:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+}
+
+/* 核心送出／取消按鈕（XOOPS 2.7 為 <button>，2.5 可能為 <input>） */
+.mod-tad_merge .tm-perm [type="submit"],
+.mod-tad_merge .tm-perm [type="reset"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem 1.25rem;
+    margin-right: 0.5rem;
+    border-radius: 0.375rem;
+    line-height: 1.25;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mod-tad_merge .tm-perm [type="submit"] {
+    background: var(--mod-primary) !important;
+    border: 1px solid var(--mod-primary) !important;
+    color: #fff !important;
+}
+
+.mod-tad_merge .tm-perm [type="submit"]:hover,
+.mod-tad_merge .tm-perm [type="submit"]:focus {
+    background: var(--mod-primary-hover) !important;
+    border-color: var(--mod-primary-hover) !important;
+}
+
+.mod-tad_merge .tm-perm [type="reset"] {
+    background: #fff !important;
+    border: 1px solid #6c757d !important;
+    color: #212529 !important;
+}
+
+.mod-tad_merge .tm-perm [type="reset"]:hover,
+.mod-tad_merge .tm-perm [type="reset"]:focus {
+    background: #212529 !important;
+    border-color: #212529 !important;
+    color: #fff !important;
+}
+
+.mod-tad_merge .tm-perm [type="submit"]:focus-visible,
+.mod-tad_merge .tm-perm [type="reset"]:focus-visible {
+    outline: 3px solid #000;
+    outline-offset: 2px;
+}
+
+@media (max-width: 575.98px) {
+    .mod-tad_merge .tm-perm td.head {
+        width: auto;
+    }
+}

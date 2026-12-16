@@ -32,5 +32,18 @@ function xoops_module_update_tad_merge($module, $old_version)
         Update::go_dc_sort();
     }
 
+    // files_center 的 files_sn 改為 int
+    if (Update::chk_files_sn_int()) {
+        Update::go_files_sn_int();
+    }
+
+    // files_center 加入 (col_name, col_sn) 索引
+    if (Update::chk_files_col_index()) {
+        Update::go_files_col_index();
+    }
+
+    // 禁止直接存取上傳目錄
+    Update::protect_upload_dir();
+
     return true;
 }
